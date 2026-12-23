@@ -44,7 +44,7 @@ function boot() {
     stats.tricks.push(name);
     if (stats.tricks.length > 400) stats.tricks.shift();
     if (title) return;
-    hud.callout(name, `${detail ? detail + '  ' : ''}+${pts.toLocaleString('en-US')}`, tone);
+    hud.callout(name, `${detail ? detail + '  ' : ''}+${pts.toLocaleString('ko-KR')}`, tone);
     audio.chime(Math.round((score.combo - 1) * 1.4));
   };
   const note = (a, b, tone) => { if (!title) hud.callout(a, b, tone); };
@@ -304,6 +304,6 @@ try {
   console.error(err);
   document.body.classList.add('ready', 'broken');
   document.getElementById('lead').textContent = /WebGL2/.test(err.message)
-    ? 'Endless Winter needs WebGL2. Try a current version of Chrome, Edge, Firefox or Safari.'
-    : 'The graphics could not start on this device. Details are in the browser console.';
+    ? '끝없는 겨울을 실행하려면 WebGL2가 필요합니다. 최신 Chrome, Edge, Firefox 또는 Safari에서 다시 시도해 주세요.'
+    : '이 기기에서 그래픽을 시작하지 못했습니다. 자세한 내용은 브라우저 콘솔에서 확인할 수 있습니다.';
 }
