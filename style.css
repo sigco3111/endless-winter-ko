@@ -133,3 +133,9 @@ dt { font-weight: 700; color: var(--warm); }
 :lang(ko) h1 { line-height: .97; }
 .callout { max-width: 94vw; padding-inline: 6px; flex-wrap: wrap; justify-content: center; text-align: center; }
 @media (max-width: 640px) { dl.touch div { grid-template-columns: 10em 1fr; gap: 6px; } }
+@media (pointer: fine) and (min-height: 621px) and (max-height: 800px) {
+  :lang(ko) h1 { font-size: clamp(62px, min(11vw, 16vh), 128px); }
+}
+@media (pointer: coarse) and (max-width: 640px) {
+  #tools { padding-top: max(105px, calc(env(safe-area-inset-top) + 84px)); }
+}
