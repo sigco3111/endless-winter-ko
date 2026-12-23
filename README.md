@@ -1,81 +1,75 @@
-# Endless Winter
+# 끝없는 겨울 | Endless Winter 한국어판
 
-Snowboard or ski down a mountain that never ends. Throw tricks off kickers, cliffs, rails and logs while avalanches, snowmobiles and Bigfoot try to end your run.
+> **비공식 한국어판** · 원작자 **poro** · [원본 저장소](https://github.com/poro/endless-winter) · [원작 플레이](https://endless-winter-kappa.vercel.app) · [원문 README](README.en.md)
 
-No engine, no libraries, no asset files, no network requests. Everything is generated in code: WebGL2/GLSL for the picture, Web Audio for the sound, plain ES modules for the rest.
+스노보드나 스키를 타고 끝없이 이어지는 설산을 내려가는 3D 게임입니다. 점프대와 절벽에서 공중 기술을 넣고, 레일이나 통나무 위에서 균형을 잡으세요. 눈사태, 스노모빌, 빅풋은 등 뒤를 쫓아옵니다.
 
-## Run it
+## 어떻게 타나요?
 
-ES modules need a web server, so serve the repo root with anything static:
+1. 시작 화면에서 **스노보드** 또는 **스키**를 고른 뒤 **출발하기**를 누르세요.
+2. 점프대에서는 차분히 뜬 뒤 회전이나 그랩을 조합해 보세요. 깔끔하게 착지하면 속도 보너스를 얻을 수 있습니다.
+3. 새로운 기술을 이어 쓰면 점수 배율이 최대 **×10**까지 오릅니다. 같은 기술을 반복하면 점수가 줄어들고, 넘어지면 배율이 초기화됩니다. 달리기는 계속할 수 있습니다.
+
+| 장비 | 타는 느낌 | 대표 그랩 |
+| --- | --- | --- |
+| 스노보드 | 깊은 카빙과 힘 있는 점프 | 인디, 멜론, 뮤트, 메서드, 스테일피시, 테일 그랩 |
+| 스키 | 빠른 에지 전환과 높은 직선 속도 | 뮤트 그랩, 세이프티 그랩, 재팬 에어, 대피, 스프레드 이글, 테일 그랩 |
+
+## 조작법
+
+| 입력 | 눈 위 | 공중 |
+| --- | --- | --- |
+| `A` / `D` 또는 `←` / `→` | 카빙, 레일 균형 | 좌우 회전 |
+| `W` / `↑` | 웅크려 가속 | 앞 공중제비 |
+| `S` / `↓` | 제동 | 뒤 공중제비 |
+| `Space` | 점프 | |
+| `Q` / `E` | | 왼쪽 / 오른쪽 코크 |
+| `J K L U I O` 또는 `1`~`6` | | 장비별 그랩 |
+
+`M` 장비 전환 · `R` 재시작 · `P` / `Esc` 일시정지 · `C` 뒤돌아보기 · `N` 소리 전환 · `H` HUD 표시 전환
+
+**터치 또는 마우스:** 좌우로 드래그해 카빙하거나 회전합니다. 위로 빠르게 밀거나 탭하면 점프하고, 공중에서 위아래로 드래그하면 공중제비를 합니다. 터치 화면에는 **웅크리기**, **그랩**, **점프** 버튼이 따로 표시됩니다.
+
+## 설산 구역과 위험
+
+- **파우더 분지**, **소나무 숲**, **산악 리프트**, **깎아지른 절벽**, **얼음 협곡**이 번갈아 나옵니다. 구역마다 경사, 나무, 바위, 얼음, 점프대 배치가 다릅니다.
+- **눈사태:** 몸을 낮춰 가속하거나 큰 점프를 깔끔하게 착지해 거리를 벌리세요.
+- **스노모빌:** 활강로를 가로지르거나 정면에서 올라오고, 옆에서 속도를 맞추기도 합니다. 피하거나 뛰어넘으면 보너스를 얻습니다.
+- **빅풋:** 숲에서 나와 추격합니다. 방향을 바꿔 따돌리거나 점프로 넘어갈 수 있습니다.
+
+## 로컬 실행과 URL 옵션
+
+WebGL2가 켜진 최신 브라우저가 필요합니다. 빌드나 패키지 설치는 필요 없지만 ES 모듈을 읽으려면 `file://` 대신 정적 웹 서버로 열어야 합니다.
 
 ```bash
 python -m http.server 8080
-# or: npx serve .
 ```
 
-Open <http://localhost:8080>. There is no build step. You need a browser with WebGL2.
+그런 다음 브라우저에서 `http://localhost:8080/`을 엽니다. 렌더링이 느리면 `?quality=0.5`부터 시도해 보세요.
 
-## Modes
-
-Pick on the start screen, or press **M** at any time.
-
-| | Snowboard | Ski |
-| --- | --- | --- |
-| Feel | Slower edge changes, deep arcs, more pop | Snappy edges, more grip, faster in a straight line |
-| Grabs | Indy, Melon, Mute, Method, Stalefish, Tail grab | Mute, Safety, Japan, Daffy, Spread eagle, Tail grab |
-| Trick names | Frontside / Backside, Switch, Rodeo, Misty, Cork | Left / Right, Switch, Flatspin, Misty, Cork |
-
-## Controls
-
-| Input | On snow | In the air |
-| --- | --- | --- |
-| A / D or ← / → | Carve | Spin |
-| W or ↑ | Tuck | Frontflip |
-| S or ↓ | Brake | Backflip |
-| Space | Jump | |
-| Q / E | | Cork left / right |
-| J K L U I O (or 1 to 6) | | Grabs |
-
-**M** switch ride, **R** restart, **P** or **Esc** pause, **C** look back, **N** sound, **H** hide HUD.
-
-**Touch or mouse:** drag sideways to carve or spin, swipe up or tap to jump, drag up or down in the air to flip. Touch screens also get Tuck, Grab and Jump buttons.
-
-## Tricks
-
-- Spins, flips, corks, grabs and grinds combine into one named trick. New tricks raise the combo multiplier (up to ×10); repeats are worth less.
-- Stomp a clean landing after big air for a speed boost.
-- On a rail or log, steer to stay balanced.
-- Land sideways or half way through a flip and you ragdoll. The run continues, but the combo is gone.
-
-## Hazards
-
-- **Avalanche:** a wall of snow chases you from behind. Tuck to outrun it, or land big airs to gain ground.
-- **Snowmobiles:** they cross the run, climb towards you or race beside you. Dodge them, or jump over for a bonus.
-- **Bigfoot:** he comes out of the pines and he is hungry. Outrun him, juke him or fly over him.
-
-## The mountain
-
-Powder Bowl, Pine Glades, Backcountry Lifts, Broken Cliffs and Ice Chute, shuffled forever. Each has its own terrain, trees, rocks and features.
-
-## URL options
-
-| Option | Effect |
+| 옵션 | 기능 |
 | --- | --- |
-| `?demo` | Autopilot rides on its own |
-| `?mode=ski` | Start on skis (`snowboard` is the default) |
-| `?zone=bowl` | Start in a zone: `bowl`, `glade`, `lifts`, `cliffs`, `chute` |
-| `?force=avalanche` | Send only one hazard, often: `avalanche`, `snowmobile`, `bigfoot` |
-| `?seed=42` | A different mountain |
-| `?quality=0.5` | Lower the rendering quality |
+| `?demo` | 자동 주행 |
+| `?mode=ski` | 스키로 시작 (`snowboard`가 기본값) |
+| `?zone=bowl` | 시작 구역 선택: `bowl`, `glade`, `lifts`, `cliffs`, `chute` |
+| `?force=avalanche` | 특정 위험만 자주 등장: `avalanche`, `snowmobile`, `bigfoot` |
+| `?seed=42` | 같은 시드로 지형 재현 |
+| `?quality=0.5` | 렌더링 품질 낮추기 |
 
-Combine them: `?demo&mode=ski&zone=cliffs`.
+조합 예: `?demo&mode=ski&zone=cliffs`
 
-## Code
+## 기술과 한글화 범위
 
-- `src/main.js`: game loop, events, snow effects
-- `src/world.js`, `src/terrain.js`: the mountain as functions of position, and its meshes
-- `src/rider.js`, `src/body.js`, `src/ragdoll.js`: physics, animated rider, crashes
-- `src/hazards.js`, `src/avalanche.js`, `src/sled.js`, `src/yeti.js`: things that chase you
-- `src/renderer.js`, `src/shaders/`: WebGL2 renderer
-- `src/audio.js`: synthesised sound
-- `src/autopilot.js`: the demo rider
+| 파일 | 역할 |
+| --- | --- |
+| `index.html`, `style.css` | 시작 화면, 조작 안내, HUD, 모바일 터치 버튼, 한국어 시스템 글꼴 |
+| `src/main.js`, `src/hud.js` | 게임 루프, 화면 문구, 점수·구역·위험 알림 |
+| `src/rider.js`, `src/tricks.js`, `src/score.js` | 장비별 움직임, 기술 조합, 점수와 콤보 |
+| `src/world.js`, `src/terrain.js`, `src/models.js` | 지형과 모델 생성 |
+| `src/renderer.js`, `src/shaders/`, `src/audio.js` | WebGL2/GLSL 렌더링과 Web Audio 합성음 |
+
+엔진, 외부 API, 별도 음악·모델·텍스처 파일 없이 JavaScript ES 모듈로 동작합니다. UI, 접근성 라벨, 구역명, 기술 표시명, 위험과 실패 메시지를 한국어로 옮겼습니다. 기술의 내부 이름과 콤보 판정, 물리, 점수 계산, URL 옵션은 원작대로 유지했습니다. 최고 점수는 서버가 아닌 브라우저에 저장됩니다.
+
+## 원작과 권리 안내
+
+이 저장소는 [poro/endless-winter](https://github.com/poro/endless-winter)의 **비공식 한국어 포크**입니다. 원작 크레딧은 [poro](https://github.com/poro)에게 있습니다. 원본에 별도 라이선스가 명시되어 있지 않으며, 라이선스가 없다는 사실이 수정·재배포 허락을 뜻하지 않습니다. 이 문서는 원작자의 승인이나 새 라이선스를 주장하지 않습니다. 원작자 또는 권리자가 비공개 전환을 요청하면 공개 배포를 중단하고, GitHub 포크의 공개 범위 설정상 비공개 전환이 불가능한 경우 공개본을 내리겠습니다.

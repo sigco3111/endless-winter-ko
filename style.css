@@ -2,7 +2,7 @@
 html, body { height: 100%; overflow: hidden; background: #16314f; overscroll-behavior: none; }
 body {
   color: #f6faff;
-  font: 500 15px/1.4 "Avenir Next", Avenir, "Segoe UI Variable Display", "Segoe UI", Roboto, sans-serif;
+  font: 500 15px/1.4 "Avenir Next", Avenir, "Segoe UI Variable Display", "Segoe UI", Roboto, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans CJK KR", "Noto Sans KR", sans-serif;
   -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent;
   --pad: max(22px, env(safe-area-inset-left));
   --hot: #ff7a2f; --warm: #ffd49a; --ink: 12 32 58;
@@ -127,3 +127,9 @@ dt { font-weight: 700; color: var(--warm); }
 @media (max-height: 620px) { dl { gap: 1px; font-size: 13px; } h1 { font-size: 60px; } }
 @media (max-height: 430px) { dl.touch { display: none; } h1 br { display: none; } h1 { font-size: 46px; } }
 @media (prefers-reduced-motion: reduce) { .callout { animation-name: fade; } @keyframes fade { 0%, 100% { opacity: 0; } 12%, 80% { opacity: 1; } } }
+
+/* Korean title, touch controls and longer HUD callouts. */
+:lang(ko) #intro { word-break: keep-all; }
+:lang(ko) h1 { line-height: .97; }
+.callout { max-width: 94vw; padding-inline: 6px; flex-wrap: wrap; justify-content: center; text-align: center; }
+@media (max-width: 640px) { dl.touch div { grid-template-columns: 10em 1fr; gap: 6px; } }

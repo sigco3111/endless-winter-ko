@@ -1,17 +1,17 @@
 <!doctype html>
-<html lang="en">
+<html lang="ko">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Endless Winter</title>
-  <meta name="description" content="Snowboard or ski down a mountain that never ends. Built from code, with no engine and no assets.">
+  <title>끝없는 겨울 | Endless Winter</title>
+  <meta name="description" content="스노보드나 스키로 끝없는 설산을 내려가며 공중 기술을 펼치는 웹 게임입니다.">
   <meta name="theme-color" content="#16314f">
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="style.css">
   <script type="module" src="src/main.js"></script>
 </head>
 <body data-mode="snowboard">
-  <canvas id="view" aria-label="Endless Winter game view"></canvas>
+  <canvas id="view" aria-label="끝없는 겨울 게임 화면"></canvas>
 
   <div id="hud">
     <div class="stat left">
@@ -20,11 +20,11 @@
     </div>
     <div class="stat right">
       <div id="score" class="num">0</div>
-      <div class="sub"><span id="best">Best 0</span> <span id="combo">×1</span></div>
+      <div class="sub"><span id="best">최고 0</span> <span id="combo">×1</span></div>
       <div class="track"><i id="combobar"></i></div>
     </div>
     <div id="danger" role="alert">
-      <b>Avalanche</b> <span id="gap"></span>
+      <b>눈사태</b> <span id="gap"></span>
       <div class="track"><i id="gapbar"></i></div>
     </div>
     <div id="callouts" role="status"></div>
@@ -33,53 +33,53 @@
   </div>
 
   <div id="tools">
-    <button id="mode" aria-label="Switch between snowboard and skis">Snowboard</button>
-    <button id="pause">Pause</button>
-    <button id="mute" aria-pressed="false">Sound on</button>
-    <button id="hide">Hide HUD</button>
+    <button id="mode" aria-label="스노보드와 스키 전환">스노보드</button>
+    <button id="pause">일시정지</button>
+    <button id="mute" aria-pressed="false">소리 켜짐</button>
+    <button id="hide">HUD 숨기기</button>
   </div>
   <div id="pads">
-    <button data-act="tuck">Tuck</button>
-    <button data-act="grab">Grab</button>
-    <button data-act="jump">Jump</button>
+    <button data-act="tuck">웅크리기</button>
+    <button data-act="grab">그랩</button>
+    <button data-act="jump">점프</button>
   </div>
 
   <div id="paused">
-    <h2>Paused</h2>
-    <div><button id="resume" class="main">Keep riding</button> <button id="restart">Restart from the top</button></div>
+    <h2>일시정지</h2>
+    <div><button id="resume" class="main">계속 타기</button> <button id="restart">정상에서 다시 시작</button></div>
   </div>
 
   <main id="intro">
-    <h1>Endless <br>Winter</h1>
-    <p id="lead">One mountain, no bottom. Carve it, spin off it, and stay ahead of whatever is coming down behind you.</p>
-    <div class="pick" role="group" aria-label="Choose your ride">
+    <h1>끝없는 <br>겨울</h1>
+    <p id="lead">끝없이 이어지는 설산. 사면을 가르고 공중에서 회전하며, 등 뒤에서 쫓아오는 위험을 따돌리세요.</p>
+    <div class="pick" role="group" aria-label="장비 선택">
       <button data-mode-pick="snowboard" aria-pressed="true">
         <svg viewBox="0 0 64 40" aria-hidden="true"><path d="M6 27c-3-1-3-5 1-5l4 3h42l4-3c4 0 4 4 1 5l-4 3H10z"/><path d="M22 25l3-9 8-3 6 12M33 13l2-7" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <b>Snowboard</b><span>Deep carves, big pop</span>
+        <b>스노보드</b><span>깊은 카빙, 큰 점프</span>
       </button>
       <button data-mode-pick="ski" aria-pressed="false">
         <svg viewBox="0 0 64 40" aria-hidden="true"><path d="M4 33h48c5 0 7-3 8-6l-3-1c-1 3-2 4-5 4H4zM8 27h44c4 0 6-3 7-6l-3-1c-1 3-2 4-4 4H8z"/><path d="M28 24l4-8-5-7M27 9l12 6-9 13" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <b>Ski</b><span>Quick edges, fast tuck</span>
+        <b>스키</b><span>빠른 에지 전환, 웅크려 가속</span>
       </button>
     </div>
     <dl class="keys">
-      <div><dt>A&ensp;D</dt><dd>Carve, spin in the air</dd></div>
-      <div><dt>W&ensp;S</dt><dd>Tuck and brake, frontflip and backflip in the air</dd></div>
-      <div><dt>Space</dt><dd>Jump</dd></div>
-      <div><dt>Q&ensp;E</dt><dd>Cork left or right in the air</dd></div>
-      <div><dt>J&thinsp;K&thinsp;L&thinsp;U&thinsp;I&thinsp;O</dt><dd class="for-board">Indy, Melon, Mute, Method, Stalefish, Tail grab</dd><dd class="for-ski">Mute, Safety, Japan, Daffy, Spread eagle, Tail grab</dd></div>
-      <div><dt>M&ensp;R&ensp;P</dt><dd>Switch ride, restart, pause</dd></div>
-      <div><dt>C&ensp;N&ensp;H</dt><dd>Look back, sound, hide HUD</dd></div>
+      <div><dt>A&ensp;D</dt><dd>카빙 · 공중 회전</dd></div>
+      <div><dt>W&ensp;S</dt><dd>웅크리기·제동 · 공중 앞·뒤 공중제비</dd></div>
+      <div><dt>스페이스</dt><dd>점프</dd></div>
+      <div><dt>Q&ensp;E</dt><dd>공중에서 좌우 코크</dd></div>
+      <div><dt>J&thinsp;K&thinsp;L&thinsp;U&thinsp;I&thinsp;O</dt><dd class="for-board">인디, 멜론, 뮤트, 메서드, 스테일피시, 테일 그랩</dd><dd class="for-ski">뮤트 그랩, 세이프티 그랩, 재팬 에어, 대피, 스프레드 이글, 테일 그랩</dd></div>
+      <div><dt>M&ensp;R&ensp;P</dt><dd>장비 전환, 다시 시작, 일시정지</dd></div>
+      <div><dt>C&ensp;N&ensp;H</dt><dd>뒤돌아보기, 소리, HUD 숨기기</dd></div>
     </dl>
     <dl class="touch">
-      <div><dt>Drag sideways</dt><dd>Carve, spin in the air</dd></div>
-      <div><dt>Swipe up or tap</dt><dd>Jump</dd></div>
-      <div><dt>Drag up / down in the air</dt><dd>Frontflip / backflip</dd></div>
-      <div><dt>Buttons</dt><dd>Tuck, grab, jump</dd></div>
+      <div><dt>좌우로 밀기</dt><dd>카빙 · 공중 회전</dd></div>
+      <div><dt>위로 쓸어 올리거나 탭</dt><dd>점프</dd></div>
+      <div><dt>공중에서 위아래로 밀기</dt><dd>앞·뒤 공중제비</dd></div>
+      <div><dt>화면 버튼</dt><dd>웅크리기, 그랩, 점프</dd></div>
     </dl>
-    <button id="go" class="main"><span class="keys">Drop in</span><span class="touch">Drop in</span></button>
+    <button id="go" class="main"><span class="keys">출발하기</span><span class="touch">출발하기</span></button>
   </main>
-  <div id="load"><span>Raising the mountain</span><div class="track"><i id="bar"></i></div></div>
-  <noscript>Endless Winter needs JavaScript and WebGL2.</noscript>
+  <div id="load"><span>설산을 만드는 중</span><div class="track"><i id="bar"></i></div></div>
+  <noscript>끝없는 겨울을 실행하려면 JavaScript와 WebGL2가 필요합니다.</noscript>
 </body>
 </html>
